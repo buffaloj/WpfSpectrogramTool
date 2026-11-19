@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace SpectrogramTool.Wpf
+namespace SpectrogramTool.Wpf.Models
 {
     public static class WesternNotation
     {
@@ -22,7 +22,7 @@ namespace SpectrogramTool.Wpf
             B
         }
 
-        public static int N(Notes note, int octave) => (int)note + (octave *  NotesPerOctave);
+        public static int N(Notes note, int octave) => (int)note + octave *  NotesPerOctave;
 
         public static class Pitch
         {
@@ -35,7 +35,7 @@ namespace SpectrogramTool.Wpf
 
         static int N0 = N(Notes.A, 4);
 
-        public static double F(Notes note, int octave, double pitch) => pitch * Math.Pow(2, (double)(N(note, octave) - N0) / (double)NotesPerOctave);
+        public static double F(Notes note, int octave, double pitch) => pitch * Math.Pow(2, (N(note, octave) - N0) / (double)NotesPerOctave);
 
         public static Tuple<Notes, int> ToWesternNoteIndex(this string name)
         {

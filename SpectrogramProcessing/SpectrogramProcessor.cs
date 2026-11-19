@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 
-namespace Spectrogram
+namespace SpectrogramProcessing
 {
     public static class SpectrogramProcessor
     {
@@ -48,7 +48,7 @@ namespace Spectrogram
             return spectrogram;
         }
 
-        public static float[,] ProcessToMagnitudes(List<Complex32[]> stftOutput)
+        public static float[,] ProcessToMagnitudes(IList<Complex32[]> stftOutput)
         {
             int timeSlots = stftOutput.Count;
             // We only need the first half (up to Nyquist frequency) because real signals are symmetric
@@ -68,7 +68,7 @@ namespace Spectrogram
             return grid;
         }
 
-        public static float[,] ProcessToLogMagnitudes(List<Complex32[]> stftOutput)
+        public static float[,] ProcessToLogMagnitudes(IList<Complex32[]> stftOutput)
         {
             int timeSlots = stftOutput.Count;
             // We only need the first half (up to Nyquist frequency) because real signals are symmetric

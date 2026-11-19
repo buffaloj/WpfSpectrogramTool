@@ -1,4 +1,4 @@
-﻿namespace SpectrogramTool.Wpf
+﻿namespace SpectrogramTool.Wpf.Models
 {
     public class EnvelopeSound
     {

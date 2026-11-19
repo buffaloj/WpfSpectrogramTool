@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.37411.7
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpectrogramTool.Wpf", "SpectrogramTool.Wpf\SpectrogramTool.Wpf.csproj", "{84C8505E-00F2-4F1B-94A4-BA89A84F37DA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Spectrogram", "Spectrogram\Spectrogram.csproj", "{F735D465-6066-454F-BE83-C1F183E37AA1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpectrogramProcessing", "SpectrogramProcessing\SpectrogramProcessing.csproj", "{02AA52B8-952D-FCEA-536C-C98C6D813CFF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +17,10 @@ Global
 		{84C8505E-00F2-4F1B-94A4-BA89A84F37DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{84C8505E-00F2-4F1B-94A4-BA89A84F37DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{84C8505E-00F2-4F1B-94A4-BA89A84F37DA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F735D465-6066-454F-BE83-C1F183E37AA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F735D465-6066-454F-BE83-C1F183E37AA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F735D465-6066-454F-BE83-C1F183E37AA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F735D465-6066-454F-BE83-C1F183E37AA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02AA52B8-952D-FCEA-536C-C98C6D813CFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02AA52B8-952D-FCEA-536C-C98C6D813CFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02AA52B8-952D-FCEA-536C-C98C6D813CFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02AA52B8-952D-FCEA-536C-C98C6D813CFF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

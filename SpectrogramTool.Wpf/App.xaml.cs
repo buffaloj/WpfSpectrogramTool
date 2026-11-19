@@ -1,5 +1,4 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using SpectrogramTool.Wpf.ViewModels;
 using System.Windows;
 
 namespace SpectrogramTool.Wpf
@@ -9,6 +8,16 @@ namespace SpectrogramTool.Wpf
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            MainWindow = new MainWindow()
+            {
+                DataContext = new MainViewModel()
+            };
+            MainWindow.Show();
+
+            base.OnStartup(e);
+        }
     }
 
 }

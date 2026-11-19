@@ -1,7 +1,6 @@
-﻿
-using static SpectrogramTool.Wpf.WesternNotation;
+﻿using static SpectrogramTool.Wpf.Models.WesternNotation;
 
-namespace SpectrogramTool.Wpf
+namespace SpectrogramTool.Wpf.Models
 {
     public static class Extensions
     {
