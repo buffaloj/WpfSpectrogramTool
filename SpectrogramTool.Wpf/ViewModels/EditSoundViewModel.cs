@@ -128,7 +128,7 @@ namespace SpectrogramTool.Wpf.ViewModels
             Spectrogram = new SpectrogramViewModel(spectrogram);
             
             var numBuckets = Spectrogram.MagnitudeGrid.GetLength(1);
-            var list = _currentNote.Frequencies.Select(f => (float)f.Index / (float)numBuckets).ToList();
+            var list = _currentNote != null ? _currentNote.Frequencies.Select(f => (float)f.Index / (float)numBuckets).ToList() : new List<float>();
             SelectedFrequencies = new ObservableCollection<float>(list);
 
             AddFrequencyCommand = new AddFrequencyCommand(this);

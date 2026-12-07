@@ -17,7 +17,7 @@ namespace SpectrogramTool.Wpf.ViewModels
         private string? _wavefilePath;
         private float[,]? _magnitudeGrid;
         private EditSoundViewModel? _currentViewModel;
-        public EditSoundViewModel CurrentViewModel
+        public EditSoundViewModel? CurrentViewModel
         {
             get
             {
