@@ -1,8 +1,12 @@
-﻿using SpectrogramTool.Wpf.Commands;
+﻿using SoundGeneration;
+using SoundSynthesis;
+using SpectrogramTool.Wpf.Commands;
+using SpectrogramTool.Wpf.Extensions;
 using SpectrogramTool.Wpf.Models;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
+using static SpectrogramTool.Wpf.Models.WesternNotation;
 
 namespace SpectrogramTool.Wpf.ViewModels
 {
@@ -10,6 +14,11 @@ namespace SpectrogramTool.Wpf.ViewModels
     {
         private Spectrogram _spectrogram;
         private NoteConfig _currentNote;
+        private uint _sourceId;
+        private Speaker _speaker;
+
+        //private OnOffSound _sound;
+        private OnOffSoundJuggler _sound;
 
         private SpectrogramViewModel _spectrogramVM;
         public SpectrogramViewModel Spectrogram
@@ -68,8 +77,24 @@ namespace SpectrogramTool.Wpf.ViewModels
             }
         }
 
+        private bool _showFrequencies = true;
+        public bool ShowFrequencies
+        {
+            get
+            {
+                return _showFrequencies;
+            }
+            set
+            {
+                _showFrequencies = value;
+                OnPropertyChanged(nameof(ShowFrequencies));
+            }
+        }
+
         public ICommand AddFrequencyCommand { get; }
         public ICommand RemoveFrequencyCommand { get; }
+        public ICommand PlayWavFileCommand { get; }
+        public ICommand PlayFrequenciesCommand { get; }
 
         public void AddFrequency(double normalizedFreq)
         {
@@ -100,6 +125,8 @@ namespace SpectrogramTool.Wpf.ViewModels
                 var list = _currentNote.Frequencies.Select(f => (float)f.Index / (float)numBuckets).ToList();
                 SelectedFrequencies = new ObservableCollection<float>(list);
             }
+
+            _sound = MakeSound(_currentNote, _spectrogram, _speaker);
         }
 
         public void RemoveFrequency(double normalizedFreq)
@@ -118,12 +145,41 @@ namespace SpectrogramTool.Wpf.ViewModels
                 var list = _currentNote.Frequencies.Select(f => (float)f.Index / (float)numBuckets).ToList();
                 SelectedFrequencies = new ObservableCollection<float>(list);
             }
+
+            _sound = MakeSound(_currentNote, _spectrogram, _speaker);
         }
 
-        public EditSoundViewModel(Spectrogram spectrogram, NoteConfig note)
+        public void PlayWavFile()
+        {
+            _speaker.PlaySamples(_sourceId);
+        }
+
+        public void PlayFrequencies()
+        {
+            _sound.Off();
+            _sound.On();
+        }
+
+        private static OnOffSoundJuggler MakeSound(NoteConfig note, Spectrogram spectrogram, Speaker speaker)
+        {
+            var scale = 0.25;
+            var envelopeSound = note.ToEnvelopeSound(spectrogram.MagnitudeGrid);
+            var func = envelopeSound.ToWaveform(scale);
+            //_sound = new OnOffSound(func);
+            var sound = new OnOffSoundJuggler(() => new OnOffSound(func));
+            sound.onAction = (s) => speaker.PlayStream(s.TryGetSample, s.OnStopped);
+            return sound;
+        }
+
+        public EditSoundViewModel(Spectrogram spectrogram, NoteConfig note, short[] samples, Speaker speaker)
         {
             _spectrogram = spectrogram;
             _currentNote = note;
+            _speaker = speaker;
+
+            _sourceId = speaker.QueueSamples(samples, spectrogram.SampleRate);
+
+            _sound = MakeSound(note, spectrogram, speaker);
 
             Spectrogram = new SpectrogramViewModel(spectrogram);
             
@@ -133,6 +189,8 @@ namespace SpectrogramTool.Wpf.ViewModels
 
             AddFrequencyCommand = new AddFrequencyCommand(this);
             RemoveFrequencyCommand = new RemoveFrequencyCommand(this);
+            PlayWavFileCommand = new PlayWavFileCommand(this);
+            PlayFrequenciesCommand = new PlayFrequenciesCommand(this);
         }
 
         public static IList<float>? GetEnvelope(Spectrogram spectrogram, Point? normalizedPos)

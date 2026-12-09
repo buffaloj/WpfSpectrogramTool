@@ -14,15 +14,28 @@
         <localConverters:SelectedFrequencyConverter x:Key="SelectedFrequencyConverter" />
         <localConverters:EnvelopeConverter x:Key="EnvelopeConverter" />
         <localConverters:EnvelopeBackgroundConverter x:Key="EnvelopeBackgroundConverter" />
+        <localConverters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
     </UserControl.Resources>
     
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Name="showFrequencies" IsChecked="{Binding ShowFrequencies}">
+                    Show Frequencies
+                </CheckBox>
+
+                <Button Name="playWav" Command="{Binding PlayWavFileCommand}" >Play WAV File</Button>
+                <Button Name="playFrequencies" Command="{Binding PlayFrequenciesCommand}" >Play Frequencies</Button>
+            </StackPanel>
+        </Grid>
+        
+        <Grid Grid.Row="1">
             <Image x:Name="spectrogramImage" Source="{Binding Spectrogram.Bitmap}"
                Stretch="Fill"
                RenderOptions.BitmapScalingMode="NearestNeighbor"
@@ -31,7 +44,7 @@
                behaviors:NormalizedLeftClickBehavior.Command="{Binding AddFrequencyCommand}"
                behaviors:NormalizedRightClickBehavior.Command="{Binding RemoveFrequencyCommand}"/>
 
-            <Canvas x:Name="frequencyLines" Background="Transparent" IsHitTestVisible="False" >
+            <Canvas x:Name="frequencyLines" Background="Transparent" IsHitTestVisible="False" Visibility="{Binding ShowFrequencies, Converter={StaticResource BoolToVisibility}}" >
                 <ItemsControl>
 
                     <ItemsControl.ItemsSource>
@@ -66,7 +79,7 @@
             </Canvas>
         </Grid>
 
-        <Grid Grid.Row="1" Height="250">
+        <Grid Grid.Row="2" Height="250">
             <Canvas x:Name="envelopeCanvas" Background="{Binding ExaminePosition, Converter={StaticResource EnvelopeBackgroundConverter}, TargetNullValue=Red, 
                      FallbackValue=Red}" Opacity="0.5" >
                 <Polyline Stroke="Blue" StrokeThickness="2">

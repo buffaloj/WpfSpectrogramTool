@@ -1,4 +1,5 @@
-﻿using SpectrogramProcessing;
+﻿using SoundGeneration;
+using SpectrogramProcessing;
 using SpectrogramTool.Wpf.Commands;
 using SpectrogramTool.Wpf.Extensions;
 using SpectrogramTool.Wpf.Models;
@@ -11,6 +12,7 @@ namespace SpectrogramTool.Wpf.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {
+        private AudioStreamer _audioStreamer;
         private Instrument? _instrument;
         private NoteConfig? _currentNote;
         private string? _instrumentConfigPath;
@@ -36,6 +38,10 @@ namespace SpectrogramTool.Wpf.ViewModels
         {
             FileDropCommand = new FileDropCommand(this);
             SaveCommand = new SaveCommand(this);
+
+            var speaker = new Speaker();
+            _audioStreamer = new AudioStreamer(speaker);
+            _audioStreamer.Start();
         }
 
         public void Save()
@@ -113,14 +119,29 @@ namespace SpectrogramTool.Wpf.ViewModels
             var wav = LoadWavSamples(filePath);
             var samples = wav.Samples.To16BitMono(wav.Channels);
             var spectrogram = new Spectrogram(samples, wav.SampleRate);
-            var name = Path.GetFileNameWithoutExtension(filePath);
+            var name = Path.GetFileNameWithoutExtension(filePath) ?? string.Empty;
 
             _magnitudeGrid = spectrogram.MagnitudeGrid;
             _instrument = LoadInstrument(filePath);
             _currentNote = _instrument?.Notes.FirstOrDefault(n => n.Name == name);
             _wavefilePath = filePath;
 
-            CurrentViewModel = new EditSoundViewModel(spectrogram, _currentNote);
+            if (/*_instrument != null && */_currentNote == null)
+            {
+                _currentNote = new NoteConfig();
+                _currentNote.Name = name;
+
+                var index = name.ToWesternNoteIndex();
+                if (index != null)
+                {
+                    _currentNote.NoteIndex = index?.Item1;
+                    _currentNote.Octave = index?.Item2;
+                }
+            }
+
+            _currentNote.Length = (float)samples.Length / (float)wav.SampleRate;
+
+            CurrentViewModel = new EditSoundViewModel(spectrogram, _currentNote, samples, _audioStreamer.Speaker);
         }
 
         private Instrument? LoadInstrument(string path)
